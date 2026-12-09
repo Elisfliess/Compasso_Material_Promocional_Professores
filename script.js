@@ -678,3 +678,294 @@ if (modalIndicar && typeof modalIndicar.showModal !== 'function') {
     });
   });
 }
+
+/* ==========================================================
+   06b. Exposição / Slides — "Galeria & Mesa de Luz"
+   - Dados dos slides (edite o array SLIDES)
+   - Renderização, navegação, miniaturas, teclado, swipe, tilt e lightbox
+   ========================================================== */
+
+/*
+  COMO EDITAR:
+  - Coloque os arquivos na pasta /slides.
+  - Ajuste "arquivo", "titulo", "descricao" e "alt" abaixo.
+  - A ordem do array define a ordem da apresentação.
+*/
+const SLIDES = [
+  { arquivo: 'slides/slide-01.jpg', titulo: 'Abertura', descricao: 'Apresentação Compasso — visão geral da proposta.', alt: 'Slide 1 da apresentação Compasso' },
+  { arquivo: 'slides/slide-02.jpg', titulo: 'O contexto', descricao: 'O cenário e os desafios que motivam a solução.', alt: 'Slide 2 da apresentação Compasso' },
+  { arquivo: 'slides/slide-03.jpg', titulo: 'A rotina do professor', descricao: 'Como a gestão acontece no dia a dia.', alt: 'Slide 3 da apresentação Compasso' },
+  { arquivo: 'slides/slide-04.jpg', titulo: 'Desafios da gestão', descricao: 'Pontos de atrito que consomem tempo e energia.', alt: 'Slide 4 da apresentação Compasso' },
+  { arquivo: 'slides/slide-05.jpg', titulo: 'A proposta Compasso', descricao: 'Uma forma mais clara de organizar o trabalho.', alt: 'Slide 5 da apresentação Compasso' },
+  { arquivo: 'slides/slide-06.jpg', titulo: 'Organização em fluxo', descricao: 'Cadastro, agenda, presença e financeiro conectados.', alt: 'Slide 6 da apresentação Compasso' },
+  { arquivo: 'slides/slide-07.jpg', titulo: 'Funcionalidades', descricao: 'Recursos pensados para a rotina real.', alt: 'Slide 7 da apresentação Compasso' },
+  { arquivo: 'slides/slide-08.jpg', titulo: 'Experiência de uso', descricao: 'Simplicidade para usar no ritmo da aula.', alt: 'Slide 8 da apresentação Compasso' },
+  { arquivo: 'slides/slide-09.jpg', titulo: 'Visão do produto', descricao: 'O Compasso como apoio contínuo ao professor.', alt: 'Slide 9 da apresentação Compasso' },
+  { arquivo: 'slides/slide-10.jpg', titulo: 'Benefícios', descricao: 'Mais clareza, menos improviso, mais tempo para ensinar.', alt: 'Slide 10 da apresentação Compasso' },
+  { arquivo: 'slides/slide-11.jpg', titulo: 'Para quem é', descricao: 'Feito para professores particulares e autônomos.', alt: 'Slide 11 da apresentação Compasso' },
+  { arquivo: 'slides/slide-12.jpg', titulo: 'Diferenciais', descricao: 'O que torna o Compasso uma escolha especial.', alt: 'Slide 12 da apresentação Compasso' },
+  { arquivo: 'slides/slide-13.jpg', titulo: 'Aplicação prática', descricao: 'Do primeiro contato ao fechamento do mês.', alt: 'Slide 13 da apresentação Compasso' },
+  { arquivo: 'slides/slide-14.jpg', titulo: 'Jornada', descricao: 'Cada passo no seu ritmo, com acompanhamento.', alt: 'Slide 14 da apresentação Compasso' },
+  { arquivo: 'slides/slide-15.jpg', titulo: 'O valor da organização', descricao: 'Gestão acessível para quem vive de ensinar.', alt: 'Slide 15 da apresentação Compasso' },
+  { arquivo: 'slides/slide-16.jpg', titulo: 'Próximos passos', descricao: 'Como começar com o Compasso.', alt: 'Slide 16 da apresentação Compasso' },
+  { arquivo: 'slides/slide-17.jpg', titulo: 'Convite', descricao: 'Vamos construir a solução ideal para sua rotina.', alt: 'Slide 17 da apresentação Compasso' },
+  { arquivo: 'slides/slide-18.jpg', titulo: 'Compasso', descricao: 'Cada passo, no seu ritmo.', alt: 'Slide 18 da apresentação Compasso' },
+];
+
+function iniciarExposicao() {
+  const secao = document.getElementById('exposicao');
+  const img = document.getElementById('expo-img');
+  const tela = document.getElementById('expo-tela');
+  const slideAtual = document.getElementById('expo-slide-atual');
+  const moldura = document.getElementById('expo-moldura');
+  const titulo = document.getElementById('expo-titulo-slide');
+  const descricao = document.getElementById('expo-descricao-slide');
+  const numAtual = document.getElementById('expo-num-atual');
+  const numTotal = document.getElementById('expo-num-total');
+  const barra = document.getElementById('expo-progresso-barra');
+  const status = document.getElementById('expo-status');
+  const tira = document.getElementById('expo-tira');
+  const btnAnt = document.getElementById('expo-ant');
+  const btnProx = document.getElementById('expo-prox');
+  const peekAnt = document.getElementById('expo-peek-ant');
+  const peekProx = document.getElementById('expo-peek-prox');
+  const peekAntImg = document.getElementById('expo-peek-ant-img');
+  const peekProxImg = document.getElementById('expo-peek-prox-img');
+  const btnFull = document.getElementById('expo-fullscreen');
+
+  if (!secao || !img || !tela || !slideAtual || !tira || !SLIDES.length) return;
+
+  let indice = 0;
+  let animando = false;
+  const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const limitar = (n) => (n + SLIDES.length) % SLIDES.length;
+  const slide = (i) => SLIDES[limitar(i)];
+  const estado = { imgAtual: img };
+
+  function criarMiniaturas() {
+    tira.innerHTML = '';
+    SLIDES.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'expo-thumb';
+      b.dataset.index = String(i);
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Ir para slide ' + (i + 1) + ': ' + s.titulo);
+      b.title = s.titulo;
+      b.innerHTML =
+        '<span class="expo-thumb-moldura">' +
+          '<img src="' + s.arquivo + '" alt="" loading="lazy" decoding="async" draggable="false">' +
+        '</span>' +
+        '<span class="expo-thumb-num">' + pad2(i + 1) + '</span>';
+      b.addEventListener('click', () => irPara(i));
+      tira.appendChild(b);
+    });
+  }
+
+  function atualizarMiniaturas() {
+    const botoes = tira.querySelectorAll('.expo-thumb');
+    botoes.forEach((b, i) => {
+      const ativo = i === indice;
+      b.classList.toggle('is-active', ativo);
+      b.setAttribute('aria-selected', ativo ? 'true' : 'false');
+      b.tabIndex = ativo ? 0 : -1;
+    });
+    const ativa = botoes[indice];
+    if (ativa && typeof ativa.scrollIntoView === 'function') {
+      ativa.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduzMovimento.matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  function atualizarUI() {
+    const s = slide(indice);
+    numAtual.textContent = pad2(indice + 1);
+    numTotal.textContent = pad2(SLIDES.length);
+    titulo.textContent = s.titulo;
+    descricao.textContent = s.descricao || '';
+    barra.style.width = (((indice + 1) / SLIDES.length) * 100) + '%';
+    status.textContent = 'Slide ' + (indice + 1) + ' de ' + SLIDES.length + ': ' + s.titulo;
+
+    const ant = slide(indice - 1);
+    const prox = slide(indice + 1);
+    peekAntImg.src = ant.arquivo;
+    peekAntImg.alt = '';
+    peekProxImg.src = prox.arquivo;
+    peekProxImg.alt = '';
+    peekAnt.disabled = SLIDES.length < 2;
+    peekProx.disabled = SLIDES.length < 2;
+
+    atualizarMiniaturas();
+  }
+
+  function definirImagem(i) {
+    const s = slide(i);
+    estado.imgAtual.src = s.arquivo;
+    estado.imgAtual.alt = s.alt || s.titulo || ('Slide ' + (i + 1));
+  }
+
+  function irPara(novoIndice, direcao) {
+    const alvo = limitar(novoIndice);
+    if (alvo === indice || animando) return;
+    const dir = direcao || (alvo > indice ? 1 : -1);
+    const anterior = estado.imgAtual;
+    const s = slide(alvo);
+
+    indice = alvo;
+    atualizarUI();
+
+    if (reduzMovimento.matches) {
+      definirImagem(indice);
+      return;
+    }
+
+    animando = true;
+    const nova = document.createElement('img');
+    nova.src = s.arquivo;
+    nova.alt = s.alt || s.titulo || ('Slide ' + (indice + 1));
+    nova.draggable = false;
+    nova.decoding = 'async';
+    nova.className = dir > 0 ? 'enter-from-right' : 'enter-from-left';
+
+    anterior.classList.add('is-leaving');
+    anterior.classList.add(dir > 0 ? 'leave-to-left' : 'leave-to-right');
+    slideAtual.appendChild(nova);
+
+    let done = false;
+    const finalizar = () => {
+      if (done) return;
+      done = true;
+      anterior.remove();
+      nova.className = '';
+      estado.imgAtual = nova;
+      animando = false;
+    };
+    nova.addEventListener('animationend', finalizar, { once: true });
+    setTimeout(finalizar, 500);
+  }
+
+  function avancar(dir) { irPara(indice + dir, dir); }
+
+  btnAnt.addEventListener('click', () => avancar(-1));
+  btnProx.addEventListener('click', () => avancar(1));
+  peekAnt.addEventListener('click', () => avancar(-1));
+  peekProx.addEventListener('click', () => avancar(1));
+
+  tela.addEventListener('click', () => {
+    if (tela.dataset.dragged === '1') return;
+    alternarLightbox();
+  });
+
+  function areaAtivaParaTeclado() {
+    const ativo = document.activeElement;
+    if (ativo && (ativo.tagName === 'INPUT' || ativo.tagName === 'TEXTAREA' || ativo.tagName === 'SELECT' || ativo.isContentEditable)) return false;
+    if (ativo && ativo.closest && ativo.closest('.modal[open]')) return false;
+    return true;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!areaAtivaParaTeclado()) return;
+    const noLightbox = secao.classList.contains('is-lightbox');
+    const rect = secao.getBoundingClientRect();
+    const visivel = rect.top < window.innerHeight && rect.bottom > 0;
+    if (!noLightbox && !visivel) return;
+
+    if (e.key === 'ArrowRight') { e.preventDefault(); avancar(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); avancar(-1); }
+    else if (e.key === 'Escape' && noLightbox) { e.preventDefault(); fecharLightbox(); }
+  });
+
+  // swipe / drag
+  let ponteiro = null;
+  tela.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    ponteiro = { x: e.clientX, y: e.clientY, id: e.pointerId, t: Date.now() };
+    tela.dataset.dragged = '0';
+  });
+  tela.addEventListener('pointermove', (e) => {
+    if (!ponteiro || e.pointerId !== ponteiro.id) return;
+    const dx = e.clientX - ponteiro.x;
+    const dy = e.clientY - ponteiro.y;
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) tela.dataset.dragged = '1';
+  });
+  function fimPonteiro(e) {
+    if (!ponteiro || (e.pointerId !== undefined && e.pointerId !== ponteiro.id)) return;
+    const dx = e.clientX - ponteiro.x;
+    const dy = e.clientY - ponteiro.y;
+    const dt = Date.now() - ponteiro.t;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 700) {
+      avancar(dx < 0 ? 1 : -1);
+      tela.dataset.dragged = '1';
+    }
+    ponteiro = null;
+  }
+  tela.addEventListener('pointerup', fimPonteiro);
+  tela.addEventListener('pointercancel', () => { ponteiro = null; });
+  tela.addEventListener('pointerleave', (e) => { if (ponteiro) fimPonteiro(e); });
+
+  // tilt 3D leve
+  function ativarTilt() {
+    if (reduzMovimento.matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const max = 4;
+    moldura.addEventListener('pointermove', (e) => {
+      if (secao.classList.contains('is-lightbox')) return;
+      const r = moldura.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      moldura.style.setProperty('--ry', ((px - 0.5) * max * 2).toFixed(2) + 'deg');
+      moldura.style.setProperty('--rx', ((0.5 - py) * max * 2).toFixed(2) + 'deg');
+    });
+    moldura.addEventListener('pointerleave', () => {
+      moldura.style.setProperty('--ry', '0deg');
+      moldura.style.setProperty('--rx', '0deg');
+    });
+  }
+
+  // lightbox
+  function abrirLightbox() {
+    secao.classList.add('is-lightbox', 'is-active');
+    document.body.style.overflow = 'hidden';
+    btnFull.setAttribute('aria-pressed', 'true');
+    btnFull.setAttribute('aria-label', 'Sair da tela cheia');
+    btnFull.querySelector('.expo-btn-texto').textContent = 'Sair da tela cheia';
+    btnFull.querySelector('svg').innerHTML = '<path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>';
+    status.textContent = 'Modo tela cheia aberto. Slide ' + (indice + 1) + ' de ' + SLIDES.length + ': ' + slide(indice).titulo;
+    btnFull.focus({ preventScroll: true });
+  }
+  function fecharLightbox() {
+    secao.classList.remove('is-lightbox');
+    document.body.style.overflow = '';
+    btnFull.setAttribute('aria-pressed', 'false');
+    btnFull.setAttribute('aria-label', 'Abrir em tela cheia');
+    btnFull.querySelector('.expo-btn-texto').textContent = 'Tela cheia';
+    btnFull.querySelector('svg').innerHTML = '<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>';
+  }
+  function alternarLightbox() {
+    if (secao.classList.contains('is-lightbox')) fecharLightbox(); else abrirLightbox();
+  }
+  btnFull.addEventListener('click', (e) => { e.stopPropagation(); alternarLightbox(); });
+
+  secao.addEventListener('click', (e) => {
+    if (!secao.classList.contains('is-lightbox')) return;
+    if (e.target.closest('.expo-figura') || e.target.closest('.expo-mesa') || e.target.closest('.expo-progresso')) return;
+    fecharLightbox();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => secao.classList.toggle('is-active', entry.isIntersecting));
+    }, { threshold: 0.25 });
+    obs.observe(secao);
+  }
+
+  criarMiniaturas();
+  definirImagem(0);
+  atualizarUI();
+  ativarTilt();
+}
+
+iniciarExposicao();
+
+

@@ -33,6 +33,7 @@
       <a class="menu-link" href="#inicio" aria-current="true">Início</a>
       <a class="menu-link" href="#cartas">Cartas</a>
       <a class="menu-link" href="#caderno">Caderno</a>
+      <a class="menu-link" href="#exposicao">Exposição</a>
       <a class="menu-link" href="#convite">Cliente</a>
     </nav>
   </header>
@@ -245,6 +246,99 @@
     </section>
 
     <!-- ====================================================
+         SEÇÃO 2B – EXPOSIÇÃO / SLIDES (Galeria & Mesa de Luz)
+         Slides carregados pelo script.js a partir do array
+         SLIDES (pasta slides/). Estrutura pronta para JS.
+         ==================================================== -->
+    <section class="secao secao-exposicao" id="exposicao" aria-labelledby="t-exposicao">
+      <div class="expo-ambient" aria-hidden="true"></div>
+      <div class="secao-topo">
+        <div class="secao-titulo">
+          <p class="olho">Apresentação — slides</p>
+          <h2 id="t-exposicao">Exposição Compasso</h2>
+          <p class="lead">
+            Uma visão em detalhes da proposta da Compasso. Navegue pelos slides,
+            explore no seu ritmo e abra em tela cheia para uma leitura limpa.
+          </p>
+        </div>
+        <div class="expo-contador" aria-hidden="true">
+          <span class="expo-contador-atual" id="expo-num-atual">01</span>
+          <span class="expo-contador-sep">—</span>
+          <span class="expo-contador-total" id="expo-num-total">18</span>
+        </div>
+      </div>
+
+      <div class="expo-palco" id="expo-palco" aria-roledescription="carrossel" aria-label="Slides da apresentação Compasso">
+        <div class="expo-progresso" aria-hidden="true">
+          <span class="expo-progresso-barra" id="expo-progresso-barra"></span>
+        </div>
+
+        <div class="expo-viewport" id="expo-viewport">
+          <button type="button" class="expo-peek expo-peek-ant" id="expo-peek-ant" aria-label="Ver slide anterior">
+            <span class="expo-peek-moldura">
+              <img id="expo-peek-ant-img" src="" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="expo-peek-seta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M15 5 8 12l7 7"/></svg>
+            </span>
+          </button>
+
+          <figure class="expo-figura" id="expo-figura">
+            <div class="expo-moldura" id="expo-moldura">
+              <div class="expo-moldura-filete">
+                <div class="expo-tela" id="expo-tela">
+                  <div class="expo-slide-atual" id="expo-slide-atual">
+                    <img id="expo-img" src="" alt="" draggable="false" fetchpriority="high" decoding="async">
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="expo-nav expo-nav-ant" id="expo-ant" aria-label="Slide anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>
+              </button>
+              <button type="button" class="expo-nav expo-nav-prox" id="expo-prox" aria-label="Próximo slide">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <figcaption class="expo-legenda">
+              <div class="expo-legenda-texto">
+                <p class="expo-kicker" id="expo-kicker">Apresentação Compasso</p>
+                <p class="expo-titulo-slide" id="expo-titulo-slide" aria-live="polite"></p>
+                <p class="expo-descricao-slide" id="expo-descricao-slide"></p>
+              </div>
+              <div class="expo-acoes">
+                <button type="button" class="expo-btn" id="expo-fullscreen" aria-pressed="false" aria-label="Abrir em tela cheia">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+                  <span class="expo-btn-texto">Tela cheia</span>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+
+          <button type="button" class="expo-peek expo-peek-prox" id="expo-peek-prox" aria-label="Ver próximo slide">
+            <span class="expo-peek-moldura">
+              <img id="expo-peek-prox-img" src="" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="expo-peek-seta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="expo-mesa" aria-label="Miniaturas dos slides">
+          <p class="expo-mesa-label">
+            <span class="expo-mesa-ponto" aria-hidden="true"></span>
+            tira de contato
+          </p>
+          <div class="expo-tira" id="expo-tira" role="tablist" aria-label="Escolher slide">
+            <!-- Miniaturas geradas pelo script.js -->
+          </div>
+        </div>
+
+        <p class="sr-only" id="expo-status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </section>
+
+    <!-- ====================================================
          SEÇÃO 3 · SEJA NOSSO PRÓXIMO CLIENTE
          Convite para outros microempreendedores autônomos.
          Para trocar os contatos, edite a lista .contatos abaixo
@@ -333,6 +427,7 @@
       <nav class="rodape-menu" aria-label="Navegação do rodapé">
         <a href="#cartas">Cartas</a>
         <a href="#caderno">Caderno</a>
+        <a href="#exposicao">Exposição</a>
         <a href="#convite">Seja cliente</a>
         <a href="#inicio">Topo ↑</a>
       </nav>
