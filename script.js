@@ -724,7 +724,6 @@ function iniciarExposicao() {
   const numTotal = document.getElementById('expo-num-total');
   const barra = document.getElementById('expo-progresso-barra');
   const status = document.getElementById('expo-status');
-  const tira = document.getElementById('expo-tira');
   const btnAnt = document.getElementById('expo-ant');
   const btnProx = document.getElementById('expo-prox');
   const peekAnt = document.getElementById('expo-peek-ant');
@@ -733,7 +732,7 @@ function iniciarExposicao() {
   const peekProxImg = document.getElementById('expo-peek-prox-img');
   const btnFull = document.getElementById('expo-fullscreen');
 
-  if (!secao || !img || !tela || !slideAtual || !tira || !SLIDES.length) return;
+  if (!secao || !img || !tela || !slideAtual || !SLIDES.length) return;
 
   let indice = 0;
   let animando = false;
@@ -743,41 +742,6 @@ function iniciarExposicao() {
   const limitar = (n) => (n + SLIDES.length) % SLIDES.length;
   const slide = (i) => SLIDES[limitar(i)];
   const estado = { imgAtual: img };
-
-  function criarMiniaturas() {
-    tira.innerHTML = '';
-    SLIDES.forEach((s, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'expo-thumb';
-      b.dataset.index = String(i);
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Ir para slide ' + (i + 1) + ': ' + s.titulo);
-      b.title = s.titulo;
-      b.innerHTML =
-        '<span class="expo-thumb-moldura">' +
-          '<img src="' + s.arquivo + '" alt="" loading="lazy" decoding="async" draggable="false">' +
-        '</span>' +
-        '<span class="expo-thumb-num">' + pad2(i + 1) + '</span>';
-      b.addEventListener('click', () => irPara(i));
-      tira.appendChild(b);
-    });
-  }
-
-  function atualizarMiniaturas() {
-    const botoes = tira.querySelectorAll('.expo-thumb');
-    botoes.forEach((b, i) => {
-      const ativo = i === indice;
-      b.classList.toggle('is-active', ativo);
-      b.setAttribute('aria-selected', ativo ? 'true' : 'false');
-      b.tabIndex = ativo ? 0 : -1;
-    });
-    const ativa = botoes[indice];
-    if (ativa && typeof ativa.scrollIntoView === 'function') {
-      ativa.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduzMovimento.matches ? 'auto' : 'smooth' });
-    }
-  }
 
   function atualizarUI() {
     const s = slide(indice);
@@ -797,7 +761,6 @@ function iniciarExposicao() {
     peekAnt.disabled = SLIDES.length < 2;
     peekProx.disabled = SLIDES.length < 2;
 
-    atualizarMiniaturas();
   }
 
   function definirImagem(i) {
@@ -949,7 +912,7 @@ function iniciarExposicao() {
 
   secao.addEventListener('click', (e) => {
     if (!secao.classList.contains('is-lightbox')) return;
-    if (e.target.closest('.expo-figura') || e.target.closest('.expo-mesa') || e.target.closest('.expo-progresso')) return;
+    if (e.target.closest('.expo-figura') || e.target.closest('.expo-progresso')) return;
     fecharLightbox();
   });
 
@@ -960,7 +923,6 @@ function iniciarExposicao() {
     obs.observe(secao);
   }
 
-  criarMiniaturas();
   definirImagem(0);
   atualizarUI();
   ativarTilt();
