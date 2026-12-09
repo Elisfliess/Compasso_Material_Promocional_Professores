@@ -1726,7 +1726,6 @@ body.modal-aberto { overflow: hidden; }
 @keyframes expoLeaveRight{ from{opacity:1; transform:translateX(0) scale(1);} to{opacity:0; transform:translateX(28px) scale(.985);} }
 
 /* nav sobre a moldura */
-.expo-nav{
   position:absolute;
   top:50%; transform:translateY(-50%);
   width:52px; height:52px;
@@ -1743,15 +1742,6 @@ body.modal-aberto { overflow: hidden; }
   opacity:0;
   z-index:5;
 }
-.expo-moldura:hover .expo-nav,
-.expo-moldura:focus-within .expo-nav,
-.expo-nav:focus-visible{ opacity:1; }
-.expo-nav:hover{ background: rgba(46,58,39,.72); transform:translateY(-50%) scale(1.05); }
-.expo-nav:active{ transform:translateY(-50%) scale(.98); }
-.expo-nav:focus-visible{ outline:2px solid var(--ouro); outline-offset:3px; opacity:1; }
-.expo-nav-ant{ left: clamp(18px, 2.2vw, 30px); }
-.expo-nav-prox{ right: clamp(18px, 2.2vw, 30px); }
-.expo-nav svg{
   width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
 }
 
@@ -1853,7 +1843,6 @@ body.modal-aberto { overflow: hidden; }
   cursor: zoom-out;
 }
 .secao-exposicao.is-lightbox .expo-slide-atual img{ object-fit:contain; }
-.secao-exposicao.is-lightbox .expo-nav{ opacity:1; }
 .secao-exposicao.is-lightbox .expo-legenda{ max-width:min(1400px, 94vw); margin:0 auto; padding-top:1rem; }
 .secao-exposicao.is-lightbox .expo-kicker{ color:#d7c58a; }
 .secao-exposicao.is-lightbox .expo-titulo-slide{ color:#f5f1e6; }
@@ -1871,7 +1860,6 @@ body.modal-aberto { overflow: hidden; }
 @media (max-width: 760px){
   .expo-progresso{ margin-bottom:1rem; }
   /* No mobile, esconda as setas sobre o slide para n?o cobrir o conte?do (use swipe/teclado/lightbox) */
-  .expo-nav{ display:none !important; }
   .expo-legenda{ flex-direction:column; align-items:flex-start; gap:.9rem; padding-top:.9rem; }
   .expo-acoes{ width:100%; }
   .expo-btn{ width:100%; justify-content:center; }
@@ -1889,7 +1877,6 @@ body.modal-aberto { overflow: hidden; }
   .expo-progresso-barra,
   .expo-slide-atual img,
   .expo-moldura,
-  .expo-nav,
   .expo-btn,
   .expo-peek,
   .expo-ambient{ transition:none !important; animation:none !important; }

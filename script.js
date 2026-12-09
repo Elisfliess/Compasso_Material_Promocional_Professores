@@ -822,8 +822,8 @@ function iniciarExposicao() {
 
   function avancar(dir) { irPara(indice + dir, dir); }
 
-  btnAnt.addEventListener('click', () => avancar(-1));
-  btnProx.addEventListener('click', () => avancar(1));
+  if (btnAnt) btnAnt.addEventListener('click', () => avancar(-1));
+  if (btnProx) btnProx.addEventListener('click', () => avancar(1));
   peekAnt.addEventListener('click', () => avancar(-1));
   peekProx.addEventListener('click', () => avancar(1));
 
