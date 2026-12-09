@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #8a8a8a; }
+  body { display: grid; place-items: start center; }
+  .wrap { overflow: hidden; }
+  iframe { display: block; border: 0; transform-origin: 0 0; background: #f4f2ea; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"><iframe id="frame" src="/"></iframe></div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const w = Number(params.get('w') || 1440);
+  const h = Number(params.get('h') || 946);
+  const s = Number(params.get('s') || 0.55);
+  const frame = document.getElementById('frame');
+  const wrap = document.getElementById('wrap');
+  frame.style.width = w + 'px';
+  frame.style.height = h + 'px';
+  frame.style.transform = 'scale(' + s + ')';
+  wrap.style.width = Math.round(w * s) + 'px';
+  wrap.style.height = Math.round(h * s) + 'px';
+</script>
+</body>
+</html>

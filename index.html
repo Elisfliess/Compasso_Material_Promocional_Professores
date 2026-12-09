@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compasso · Cartas do Professor e Antes do Compasso</title>
+  <meta name="description" content="Materiais promocionais interativos da Compasso: seis cartas da rotina do professor particular de música e o caderno 'Antes do Compasso'. Gestão acessível para professores.">
+  <meta name="theme-color" content="#2e3a27">
+
+  <!-- Open Graph: melhora a prévia quando o link é compartilhado -->
+  <meta property="og:title" content="Compasso · Materiais promocionais">
+  <meta property="og:description" content="Cartas do Professor e o caderno 'Antes do Compasso'. Gestão acessível para professores particulares de música.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="logo.png">
+
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Atalho de acessibilidade: aparece ao navegar com Tab -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ======================================================
+       CABEÇALHO · logo + navegação entre as seções
+       ====================================================== -->
+  <header class="topo" id="topo">
+    <a class="marca" href="#inicio" aria-label="Compasso — voltar ao início">
+      <img src="logo.png" alt="Compasso Web Music Projects" width="728" height="732">
+    </a>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <a class="menu-link" href="#inicio" aria-current="true">Início</a>
+      <a class="menu-link" href="#cartas">Cartas</a>
+      <a class="menu-link" href="#caderno">Caderno</a>
+      <a class="menu-link" href="#convite">Cliente</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ====================================================
+         ABERTURA
+         ==================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="t-hero">
+      <div class="hero-texto">
+        <p class="olho">Materiais promocionais · Compasso</p>
+        <h1 id="t-hero">Cada passo,<br>no seu ritmo.</h1>
+        <p class="hero-lead">
+          Dois materiais para mostrar como a Compasso organiza a rotina do
+          professor particular de música — da primeira conversa ao fechamento do mês.
+        </p>
+        <div class="hero-acoes">
+          <a class="botao botao-principal" href="#cartas">Ver as cartas</a>
+          <a class="botao botao-vazio" href="#caderno">Abrir o caderno</a>
+          <button type="button" class="botao botao-vazio botao-indicar" data-abrir-indicacao aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="9.5" cy="8.5" r="3.4"/>
+              <path d="M3.5 19.5c.5-3.4 2.7-5.4 6-5.4s5.5 2 6 5.4M18 8v6M15 11h6"/>
+            </svg>
+            <span>Indicar um cliente</span>
+          </button>
+        </div>
+        <p class="hero-nota">6 cartas · 1 caderno · uma gestão mais leve</p>
+      </div>
+
+      <!-- Emblema decorativo: anéis e estrela de quatro pontas -->
+      <div class="hero-arte" aria-hidden="true">
+        <div class="anel anel-externo"></div>
+        <div class="anel anel-interno"></div>
+        <span class="ponto p1"></span>
+        <span class="ponto p2"></span>
+        <span class="ponto p3"></span>
+        <span class="ponto p4"></span>
+        <svg class="estrela" viewBox="0 0 100 100" focusable="false">
+          <path d="M50 3c4.6 30.4 16.6 42.4 47 47-30.4 4.6-42.4 16.6-47 47-4.6-30.4-16.6-42.4-47-47 30.4-4.6 42.4-16.6 47-47Z"/>
+        </svg>
+        <p class="hero-legenda">seis momentos da rotina,<br>um só compasso</p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SEÇÃO 1 · CARTAS DO PROFESSOR
+         As cartas são criadas pelo script.js a partir do
+         array PROFISSOES (fácil de editar).
+         ==================================================== -->
+    <section class="secao secao-cartas" id="cartas" aria-labelledby="t-cartas">
+      <div class="secao-topo">
+        <div class="secao-titulo">
+          <p class="olho">Material 01 · baralho</p>
+          <h2 id="t-cartas">Cartas do Professor</h2>
+          <p class="lead">
+            Passe o mouse, toque ou use o teclado para virar cada carta.
+            De um lado, um momento da rotina do professor. Do outro, a dor típica e a solução Compasso.
+          </p>
+        </div>
+
+        <button type="button" class="botao botao-vazio botao-virar" id="virar-todas" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 8a8 8 0 0 1 13.5-3.5L20 7M20 4v3h-3M20 16a8 8 0 0 1-13.5 3.5L4 17M4 20v-3h3"/>
+          </svg>
+          <span>Virar todas</span>
+        </button>
+      </div>
+
+      <div class="baralho" id="baralho">
+        <!-- As 6 cartas entram aqui via JavaScript -->
+      </div>
+
+      <noscript>
+        <p class="aviso">
+          Ative o JavaScript para virar as cartas. O restante do site continua disponível.
+        </p>
+      </noscript>
+    </section>
+
+    <!-- ====================================================
+         SEÇÃO 2 · CADERNO "ANTES DO COMPASSO"
+         No computador, as duas páginas aparecem lado a lado.
+         No celular, as abas mostram uma página por vez.
+         ==================================================== -->
+    <section class="secao secao-caderno" id="caderno" aria-labelledby="t-caderno">
+      <div class="secao-topo">
+        <div class="secao-titulo">
+          <p class="olho">Material 02 · caderno</p>
+          <h2 id="t-caderno">Antes do Compasso</h2>
+          <p class="lead">
+            A mesma semana, anotada à mão e organizada no sistema.
+            Vire a página e compare.
+          </p>
+        </div>
+
+        <!-- Abas: visíveis apenas no celular -->
+        <div class="abas" role="group" aria-label="Escolher página do caderno">
+          <button type="button" class="aba" data-ver="antes" aria-pressed="true" aria-controls="pagina-antes">
+            Antes
+          </button>
+          <button type="button" class="aba" data-ver="depois" aria-pressed="false" aria-controls="pagina-depois">
+            Depois
+          </button>
+        </div>
+      </div>
+
+      <div class="caderno" id="caderno-vista" data-ver="antes">
+
+        <!-- Página esquerda · gestão manual -->
+        <article class="pagina papel" id="pagina-antes" aria-label="Antes: agenda anotada à mão">
+          <p class="papel-etiqueta">Antes · anotado à mão</p>
+
+          <h3 class="manuscrito">Agenda da semana <span class="data">· 19 a 24/10</span></h3>
+
+          <ul class="agenda manuscrito">
+            <li>
+              <b>Seg</b>
+              <span>9h Helena — pagou ✓<br>14h Ana P. — <em class="circulo">R$ 150 (?)</em></span>
+            </li>
+            <li>
+              <b>Ter</b>
+              <span>9h Helena · técnica vocal<br><s>14h Tiago S.</s> faltou!! <em class="vermelho">remarcar!</em></span>
+            </li>
+            <li>
+              <b>Qua</b>
+              <span>10h grupo violão (4) — R$ 150 cada<br><s>15h</s> 16h Ana mudou</span>
+            </li>
+            <li>
+              <b>Qui</b>
+              <span>17h Tiago?? encaixar<br>cobrar mensal <em class="circulo azul">R$ 270</em> — quem pagou?</span>
+            </li>
+            <li>
+              <b>Sex</b>
+              <span>horário vago?? não sei…</span>
+            </li>
+            <li>
+              <b>Sáb</b>
+              <span>avulsa 1h30 — R$ 150</span>
+            </li>
+          </ul>
+
+          <p class="manuscrito vermelho lembrete">Lembrar: mandar msg p/ todo mundo</p>
+          <p class="manuscrito">Conferir caderno ← WhatsApp ←</p>
+
+          <div class="post-it manuscrito" aria-label="Lembrete: ligar para Ana e cobrar">
+            Ligar p/ Ana<br>— cobrar!
+          </div>
+        </article>
+
+        <!-- Lombada com argolas (só no computador) -->
+        <div class="argolas" aria-hidden="true"></div>
+
+        <!-- Página direita · fluxo Compasso -->
+        <article class="pagina limpa" id="pagina-depois" aria-label="Depois: fluxo organizado no Compasso">
+          <div class="limpa-topo">
+            <img class="logo-pagina" src="logo.png" alt="Compasso Web Music Projects" width="728" height="732">
+            <p class="olho">Fluxo organizado</p>
+          </div>
+
+          <h3>Tudo em um só fluxo</h3>
+          <p class="limpa-lead">Agenda, presença e cobrança no mesmo lugar.</p>
+
+          <ol class="fluxo">
+            <li><strong>Cadastro</strong><span>alunos e histórico</span></li>
+            <li><strong>Agenda</strong><span>aulas e remarcações</span></li>
+            <li><strong>Presença</strong><span>registrada em cada aula</span></li>
+            <li><strong>Cobrança</strong><span>status e lembretes</span></li>
+            <li><strong>Painel</strong><span>financeiro do mês</span></li>
+          </ol>
+
+          <!-- QR CODE DO PROTÓTIPO
+               Para usar o código real: salve a imagem como qr.png nesta pasta
+               e troque o <svg class="qr"> abaixo por:
+               <img class="qr" src="qr.png" alt="QR Code do protótipo do Compasso"> -->
+          <div class="qr-caixa">
+            <svg class="qr" viewBox="0 0 25 25" role="img" aria-label="Espaço reservado para o QR Code do protótipo">
+              <rect width="25" height="25" fill="#fff"/>
+              <g fill="#2e3a27">
+                <!-- Marcadores de posição -->
+                <path fill-rule="evenodd" d="M0 0h7v7H0zM1 1h5v5H1z"/>
+                <path fill-rule="evenodd" d="M18 0h7v7h-7zM19 1h5v5h-5z"/>
+                <path fill-rule="evenodd" d="M0 18h7v7H0zM1 19h5v5H1z"/>
+                <rect x="2" y="2" width="3" height="3"/>
+                <rect x="20" y="2" width="3" height="3"/>
+                <rect x="2" y="20" width="3" height="3"/>
+                <!-- Padrões de sincronismo -->
+                <path d="M8 6h1v1H8zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1z"/>
+                <path d="M6 8h1v1H6zM6 10h1v1H6zM6 12h1v1H6zM6 14h1v1H6zM6 16h1v1H6z"/>
+                <!-- Dados (padrão decorativo) -->
+                <path d="M9 9h2v1H9zM13 8h1v2h-1zM16 9h1v1h-1zM8 11h1v2H8zM10 12h2v1h-2zM13 11h2v1h-2zM16 12h1v1h-1zM9 14h1v1H9zM11 15h2v1h-2zM14 14h1v2h-1zM16 16h1v1h-1zM8 17h2v1H8zM11 18h1v1h-1zM13 17h2v1h-2zM16 18h1v1h-1zM10 20h2v1h-2zM13 20h1v1h-1zM15 21h1v1h-1zM18 9h1v2h-1zM20 9h2v1h-2zM19 12h1v1h-1zM21 12h1v1h-1zM18 14h2v1h-2zM21 15h1v1h-1zM19 17h1v2h-1zM21 18h1v1h-1zM18 20h2v1h-2zM21 21h1v1h-1z"/>
+              </g>
+              <!-- Estrela dourada no centro: deixa claro que é um espaço reservado -->
+              <path class="qr-estrela" d="M12.5 9.6c.4 2.3 1.2 3.1 3.5 3.5-2.3.4-3.1 1.2-3.5 3.5-.4-2.3-1.2-3.1-3.5-3.5 2.3-.4 3.1-1.2 3.5-3.5Z"/>
+            </svg>
+
+            <div class="qr-texto">
+              <strong>Aponte a câmera e veja o protótipo</strong>
+              <span>QR provisório · link a definir</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="caderno-nota">
+        <span class="traco-ouro" aria-hidden="true"></span>
+        A mesma semana. Duas formas de cuidar dela.
+      </p>
+    </section>
+
+    <!-- ====================================================
+         SEÇÃO 3 · SEJA NOSSO PRÓXIMO CLIENTE
+         Convite para outros microempreendedores autônomos.
+         Para trocar os contatos, edite a lista .contatos abaixo
+         (e-mail e redes sociais estão com dados provisórios).
+         ==================================================== -->
+    <section class="secao secao-convite" id="convite" aria-labelledby="t-convite">
+      <div class="convite">
+
+        <div class="convite-texto">
+          <h2 id="t-convite"><span class="convite-brilho" aria-hidden="true">✨</span> Seja Nosso Próximo Cliente!</h2>
+
+          <p class="lead">
+            O Compasso é uma solução pensada para todos os microempreendedores autônomos.
+            Nosso primeiro cliente e caso de uso é um professor particular, mas nossa
+            ferramenta foi criada para se adaptar a diferentes profissões.
+          </p>
+
+          <p class="convite-destaque">
+            Se você é psicólogo, cabeleireiro, esteticista, personal trainer, nutricionista
+            ou atua em qualquer outra área autônoma, o Compasso foi feito para você também!
+          </p>
+        </div>
+
+        <div class="convite-contato">
+          <p class="convite-chamada">
+            Tem interesse em usar o Compasso no seu negócio? Fale com a gente —
+            vamos construir uma solução adaptada para a sua realidade!
+          </p>
+
+          <!-- CONTATOS · troque os dados provisórios pelos reais -->
+          <ul class="contatos" aria-label="Contatos da Compasso">
+            <li>
+              <a class="contato" href="mailto:contato@seudominio.com.br">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="5.5" width="18" height="13" rx="2.4"/>
+                  <path d="m4 7.5 8 6 8-6"/>
+                </svg>
+                <span><small>E-mail</small>compassoinstitucional@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="contato" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+                  <circle cx="12" cy="12" r="3.9"/>
+                  <path d="M17.2 6.8v.01"/>
+                </svg>
+                <span><small>Instagram</small>@compassoweb</span>
+              </a>
+            </li>
+            <li>
+              <a class="contato" href="https://elisfliess.github.io/LinkedIn-Equipe-Compasso/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="3"/>
+                  <path d="M8 10.5v6M8 7.6v.01M12 16.5v-6M12 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/>
+                </svg>
+                <span><small>LinkedIn</small>Equipe Compasso</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FAIXA DE ENCERRAMENTO
+         ==================================================== -->
+    <section class="faixa" aria-label="Assinatura Compasso">
+      <svg class="faixa-estrela" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d="M50 3c4.6 30.4 16.6 42.4 47 47-30.4 4.6-42.4 16.6-47 47-4.6-30.4-16.6-42.4-47-47 30.4-4.6 42.4-16.6 47-47Z"/>
+      </svg>
+      <p class="faixa-frase">Gestão acessível para Microempreendedor Autônomo </p>
+      <p class="faixa-assinatura">Compasso · Web Projects</p>
+    </section>
+  </main>
+
+  <!-- ======================================================
+       RODAPÉ
+       ====================================================== -->
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <a class="rodape-marca" href="#inicio">
+        <img src="logo.png" alt="Compasso" width="728" height="732">
+      </a>
+      <nav class="rodape-menu" aria-label="Navegação do rodapé">
+        <a href="#cartas">Cartas</a>
+        <a href="#caderno">Caderno</a>
+        <a href="#convite">Seja cliente</a>
+        <a href="#inicio">Topo ↑</a>
+      </nav>
+    </div>
+    <p class="rodape-credito">
+      <span>© <span id="ano">2026</span> Compasso</span>
+      <span>Hoje para professores de música · outras áreas no futuro</span>
+    </p>
+  </footer>
+
+  <!-- ======================================================
+       JANELA "INDICAR UM CLIENTE"
+       Abre pelo botão do início. O envio chega ao e-mail definido
+       em data-email (veja o README para ativar o envio).
+       ====================================================== -->
+  <dialog class="modal" id="modal-indicar" aria-labelledby="t-indicar" data-email="contato@seudominio.com.br">
+    <div class="modal-corpo">
+      <button type="button" class="modal-fechar" data-fechar-indicacao aria-label="Fechar janela">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <svg class="modal-estrela" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d="M50 3c4.6 30.4 16.6 42.4 47 47-30.4 4.6-42.4 16.6-47 47-4.6-30.4-16.6-42.4-47-47 30.4-4.6 42.4-16.6 47-47Z"/>
+      </svg>
+
+      <h2 id="t-indicar">Indique um cliente</h2>
+      <p class="modal-lead">
+        Conhece um profissional autônomo que pode gostar do Compasso?
+        Conte para a gente e entraremos em contato.
+      </p>
+
+      <form class="form-indicar" id="form-indicar" novalidate>
+        <div class="campo">
+          <label for="ind-instagram">Instagram da pessoa</label>
+          <input type="text" id="ind-instagram" name="instagram" inputmode="url" autocomplete="off"
+                 autocapitalize="none" spellcheck="false" placeholder="@perfil ou link do perfil" required>
+          <p class="campo-erro" id="erro-instagram" hidden>Informe o @ ou o link do perfil no Instagram.</p>
+        </div>
+
+        <div class="campo">
+          <label for="ind-profissao">Profissão</label>
+          <input type="text" id="ind-profissao" name="profissao" autocomplete="off"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false"
+                 aria-controls="sugestoes-profissao" placeholder="Ex.: professor de violão, professor de canto..." required>
+          <!-- Sugestões: lista local + Classificação Brasileira de Ocupações (carregada pelo script.js) -->
+          <ul class="sugestoes" id="sugestoes-profissao" role="listbox" aria-label="Sugestões de profissão" hidden></ul>
+          <p class="campo-erro" id="erro-profissao" hidden>Conte qual é a profissão da pessoa.</p>
+        </div>
+
+        <!-- Campo-isca contra robôs: deve ficar vazio -->
+        <div class="campo-isca" aria-hidden="true">
+          <label for="ind-site">Não preencha</label>
+          <input type="text" id="ind-site" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="modal-nota">Usamos esses dados apenas para entrar em contato sobre o Compasso.</p>
+
+        <div class="modal-acoes">
+          <button type="submit" class="botao botao-principal" id="enviar-indicacao">Enviar indicação</button>
+          <button type="button" class="botao botao-vazio" data-fechar-indicacao>Cancelar</button>
+        </div>
+
+        <p class="form-status" id="status-indicacao" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
